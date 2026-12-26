@@ -2,6 +2,6 @@
 SPDX-FileCopyrightText: (c) 2025 Rowan Gillson <devops@the.bald.engineer>
 SPDX-License-Identifier: MIT
 */ -}}
-{{- if .target.darwin -}}
+{{- if and (.target.darwin) (lookPath "code") -}}
 /Applications/Visual Studio Code.app/Contents/Resources/app/bin/code
 {{- end -}}

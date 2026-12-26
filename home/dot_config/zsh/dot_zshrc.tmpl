@@ -196,6 +196,18 @@ autoload -Uz zmv
 function md() { [[ $# == 1 ]] && mkdir -p -- "$1" && cd -- "$1" }
 compdef _directories md
 
+# Reset terminal modes left on by ungraceful SSH drops from a remote Zellij session.
+# Bracketed paste and cursor/keypad modes are left alone as zle manages them.
+function _reset_terminal_modes() {
+  [[ -t 1 ]] || return
+  printf '%s' \
+    $'\e[?9l\e[?1000l\e[?1002l\e[?1003l\e[?1005l\e[?1006l\e[?1015l' \
+    $'\e[?1004l' \
+    $'\e[<99u' $'\e[=0;1u' \
+    $'\e[>4;0m'
+}
+add-zsh-hook precmd _reset_terminal_modes
+
 # Define named directories: ~w <=> Windows home directory on WSL.
 [[ -z $z4h_win_home ]] || hash -d w=$z4h_win_home
 

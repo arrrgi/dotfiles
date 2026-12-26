@@ -18,6 +18,13 @@ SPDX-License-Identifier: MIT
 {{- end }}
 
 {{/* Darwin specific externals */}}
+{{- if .target.darwin }}
+".local/bin/rulesync":
+  type: file
+  url: "https://github.com/dyoshikawa/rulesync/releases/download/v{{ .tools.binaries.rulesync }}/rulesync-{{ .chezmoi.os }}-{{ .chezmoi.arch }}"
+  executable: true
+  path: rulesync
+{{- end }}
 
 {{/* Ubuntu specific externals */}}
 {{- if and .target.ubuntu .access.controlled }}
