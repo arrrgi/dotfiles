@@ -5,67 +5,76 @@ SPDX-License-Identifier: MIT
 
 {{- $packages := splitList " " (includeTemplate "universal/brews.def" .) }}
 {{- $taps := list
+  "acsandmann/tap"
   "bellicose100xp/tap"
+  "bradygaster/squad"
+  "dicklesworthstone/tap"
   "olets/tap"
+  "tesslio/tap"
 -}}
 
 {{/* insert MacOS specific packages here */}}
 {{- $brews := concat $packages (list
   "coreutils"
+  "dcg"
   "doctl"
+  "flyctl"
   "gh"
   "glow"
   "gnu-sed"
   "gnu-tar"
   "grep"
-  "hadolint"
   "httpie"
   "imagemagick"
   "mise"
+  "mole"
+  "rift"
   "shellcheck"
   "thefuck"
   "yt-dlp"
+  "tesslio/tap/tessl"
 )
--}}
-
-{{- $crates := list
-  "tokenusage"
 -}}
 
 {{- $casks := list
   "1password"
   "1password-cli"
+  "antigravity-cli"
   "antinote"
   "arq"
+  "brave-origin"
+  "chatgpt"
+  "claude"
+  "claude-code"
   "cleanshot"
+  "coderabbit"
   "codex"
   "discord"
   "fastmail"
   "firefox"
+  "fluidvoice"
   "font-maple-mono-nf"
-  "ghostty"
   "google-drive"
   "iina"
-  "jordanbaird-ice"
-  "obsidian"
+  "logi-options+"
+  "monitorcontrol"
   "orbstack"
   "raycast"
+  "rex-app@snapshot"
+  "squad"
   "tailscale-app"
   "telegram"
-  "todoist-app"
+  "thaw"
   "visual-studio-code"
   "windows-app"
   "zed"
 -}}
 
 {{ range ($taps | sortAlpha | uniq) -}}
-tap "{{ . }}"
+tap "{{ . }}", trusted: true
 {{ end -}}
 {{ range ($brews | sortAlpha | uniq) -}}
 brew "{{ . }}"
-{{ end -}}
-{{ range ($crates | sortAlpha | uniq) -}}
-cargo "{{ . }}"
 {{ end -}}
 {{ range ($casks | sortAlpha | uniq) -}}
 cask "{{ . }}"

@@ -11,8 +11,8 @@ set -euo pipefail
 # is executed before all other templating and script execution.
 
 # Define source and destination paths for the decypted key file
-{{- $encryptedKey := joinPath .chezmoi.sourceDir ".keys/key.txt.age" }}
-{{- $decryptedKey := joinPath .chezmoi.homeDir ".config/age/key.txt" }}
+{{- $encryptedKey := joinPath .chezmoi.sourceDir ".keys/pq-age-key.txt.age" }}
+{{- $decryptedKey := joinPath .chezmoi.homeDir ".config/age/pq-age-key.txt" }}
 
 # Check if the key file exists and decrypt it if it does not into the Age config directory
 if [ ! -f "{{ $decryptedKey }}" ]; then

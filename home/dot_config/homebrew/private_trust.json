@@ -1,6 +1,10 @@
 {
   "trustedtaps": [
+    "acsandmann/tap",
     "bellicose100xp/tap",
-    "olets/tap"
+    "bradygaster/squad",
+    "dicklesworthstone/tap",
+    "olets/tap",
+    "tesslio/tap"
   ]
 }
