@@ -12,7 +12,7 @@ dependencies = []
 
 [dependency-groups]
 dev = [
-    "commitizen>=4.21.1",
+    "commitizen>=4.21.2",
     "mkdocs-material>=9.8.3",
 ]
 
